@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Daftar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #71b7e6, #9b59b6);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .register-form {
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .register-form h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .input-field {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .input-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-weight: bold;
+            position: relative;
+            padding-right: 30px; /* Ruang untuk ikon mata */
+        }
+        .input-field input[type="text"], .input-field input[type="email"], .input-field input[type="tel"], .input-field input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .input-field input[type="text"]:focus, .input-field input[type="email"]:focus, .input-field input[type="tel"]:focus, .input-field input[type="password"]:focus {
+            border-color: #9b59b6;
+            box-shadow: 0 0 8px rgba(155, 89, 182, 0.1);
+            outline: none;
+        }
+        .input-field .eye-icon {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 20px; /* Ukuran ikon */
+            color: #9b59b6; /* Warna ikon */
+            transition: color 0.3s ease; /* Transisi warna */
+            z-index: 10; /* Menjaga ikon tetap di atas input */
+        }
+        .input-field .eye-icon:hover {
+            color: #333; /* Warna ikon saat hover */
+        }
+        .button {
+            width: 100%;
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        .sign-in {
+            display: block;
+            margin-top: 15px;
+            color: #666;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        .sign-in:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-form">
+        <h2>Daftar Akun Baru</h2>
+        <form id="registerForm">
+            <div class="input-field">
+                <label for="username">Nama Pengguna</label>
+                <input type="text" id="username" placeholder="Masukkan nama pengguna Anda" required>
+            </div>
+            <div class="input-field">
+                <label for="contact-info">Email atau Nomor Telepon</label>
+                <input type="text" id="contact-info" placeholder="Masukkan email atau nomor telepon Anda" required>
+            </div>
+            <div class="input-field">
+                <label for="password">Kata Sandi</label>
+                <input type="password" id="password" placeholder="Masukkan kata sandi Anda" required>
+                <span class="eye-icon" id="togglePassword"><i class="fa fa-eye"></i></span>
+            </div>
+            <button type="submit" class="button">Daftar</button>
+            <a href="login.html" class="sign-in">Sudah Punya Akun? Masuk</a>
+        </form>
+    </div>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Mencegah pengiriman formulir secara default
+            
+            const username = document.getElementById('username').value;
+            const contactInfo = document.getElementById('contact-info').value;
+            const password = document.getElementById('password').value;
+
+            // Validasi kata sandi
+            if (!validatePassword(password)) {
+                alert('Kata sandi harus mengandung huruf dan angka.');
+                return;
+            }
+
+            // Simulasi pendaftaran berhasil
+            console.log(`Pendaftaran berhasil untuk pengguna: ${username}`);
+            alert('Pendaftaran berhasil!');
+
+            // Arahkan ke halaman login setelah berhasil
+            window.location.href = 'login.html';
+        });
+
+        function validatePassword(password) {
+            // Validasi untuk kata sandi harus mengandung huruf dan angka
+            const re = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+            return re.test(password);
+        }
+
+        // Menangani toggle visibilitas kata sandi
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordField = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordField.type === 'password' ? 'text' : 'password';
+            passwordField.type = type;
+            this.innerHTML = type === 'password' ? '<i class="fa fa-eye"></i>' : '<i class="fa fa-eye-slash"></i>';
+        });
+    </script>
+</body>
+</html>

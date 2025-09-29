@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atur Kata Sandi Baru</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #71b7e6, #9b59b6);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .reset-password-form {
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+        }
+        .reset-password-form h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .input-field {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .input-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-weight: bold;
+        }
+        .input-field input[type="password"], .input-field input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .input-field input[type="password"]:focus, .input-field input[type="text"]:focus {
+            border-color: #9b59b6;
+            box-shadow: 0 0 8px rgba(155, 89, 182, 0.1);
+            outline: none;
+        }
+        .eye-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 18px;
+            color: #666;
+        }
+        .button {
+            width: 100%;
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="reset-password-form">
+        <h2>Atur Kata Sandi Baru</h2>
+        <form onsubmit="handlePasswordReset(event)">
+            <div class="input-field">
+                <label for="new-password">Kata Sandi Baru</label>
+                <input type="password" id="new-password" placeholder="Masukkan kata sandi baru Anda" required>
+                <span class="eye-icon" onclick="togglePasswordVisibility('new-password')">&#128065;</span>
+            </div>
+            <div class="input-field">
+                <label for="confirm-password">Konfirmasi Kata Sandi Baru</label>
+                <input type="password" id="confirm-password" placeholder="Konfirmasi kata sandi baru Anda" required>
+                <span class="eye-icon" onclick="togglePasswordVisibility('confirm-password')">&#128065;</span>
+            </div>
+            <button type="submit" class="button">Simpan</button>
+        </form>
+    </div>
+
+    <script>
+        function togglePasswordVisibility(id) {
+            var input = document.getElementById(id);
+            var type = input.type === 'password' ? 'text' : 'password';
+            input.type = type;
+        }
+
+        function handlePasswordReset(event) {
+            event.preventDefault(); // Mencegah pengiriman form secara default
+
+            var newPassword = document.getElementById('new-password').value;
+            var confirmPassword = document.getElementById('confirm-password').value;
+
+            // Validasi kata sandi
+            if (newPassword && confirmPassword) {
+                if (newPassword === confirmPassword) {
+                    // Simpan kata sandi baru dan arahkan ke halaman login
+                    alert('Kata sandi berhasil diatur. Silakan login.');
+                    window.location.href = 'login.html'; // Arahkan ke halaman login setelah berhasil
+                } else {
+                    alert('Kata sandi dan konfirmasi kata sandi tidak cocok.');
+                }
+            } else {
+                alert('Harap lengkapi semua kolom.');
+            }
+        }
+    </script>
+</body>
+</html>
